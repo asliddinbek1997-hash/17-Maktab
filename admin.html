@@ -1,0 +1,392 @@
+```html
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>17-Maktab | Admin panel</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+<main class="wrap">
+
+  <header>
+    <div>
+      <span class="mark">17</span>
+      <div>
+        <h1>17-Maktab admin paneli</h1>
+        <p>Sayt ma’lumotlarini boshqarish</p>
+      </div>
+    </div>
+    <a href="index.html">Saytni ko‘rish ↗</a>
+  </header>
+
+  <!-- ADMIN HISOBINI YARATISH -->
+  <section id="setup" class="panel hidden">
+    <h2>Admin hisobini yaratish</h2>
+    <p>Birinchi kirishda login va parol belgilang. Bu faqat shu brauzer uchun mahalliy demo himoyasidir.</p>
+
+    <form id="setupForm">
+      <label>Login
+        <input id="newUser" required minlength="3">
+      </label>
+      <label>Parol
+        <input id="newPass" type="password" required minlength="8">
+      </label>
+      <button>Hisob yaratish</button>
+    </form>
+  </section>
+
+  <!-- ADMIN KIRISH -->
+  <section id="login" class="panel hidden">
+    <h2>Admin kirishi</h2>
+    <form id="loginForm">
+      <label>Login
+        <input id="user" required>
+      </label>
+      <label>Parol
+        <input id="pass" type="password" required>
+      </label>
+      <button>Kirish</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- BOSHQARUV PANELI -->
+  <div id="dashboard" class="hidden">
+
+    <div class="welcome">
+      <h2>Boshqaruv paneli</h2>
+      <button class="secondary" id="logout">Chiqish</button>
+    </div>
+
+    <!-- BO‘LIMLAR -->
+    <nav class="tabs">
+      <button data-tab="news" class="active">Yangiliklar</button>
+      <button data-tab="teachers">O‘qituvchilar</button>
+      <button data-tab="gallery">Galereya</button>
+      <button data-tab="timetable">Dars jadvali</button>
+      <button data-tab="achievements">O‘quvchilar yutuqlari</button>
+      <button data-tab="school">Maktab haqida</button>
+      <button data-tab="directions">Ta’lim yo‘nalishlari</button>
+    </nav>
+
+    <!-- YANGILIKLAR -->
+    <section class="panel tab" id="tab-news">
+      <h2>Yangilik qo‘shish</h2>
+      <form id="newsForm">
+        <label>Sarlavha
+          <input name="title" required>
+        </label>
+        <label>Bo‘lim
+          <input name="category" placeholder="TA’LIM">
+        </label>
+        <label>Matn
+          <textarea name="text" required></textarea>
+        </label>
+        <label>Yangilik rasmi (ixtiyoriy)
+          <input name="imageFile" type="file" accept="image/*">
+        </label>
+        <label>Sana
+          <input name="date" placeholder="12.12.2026">
+        </label>
+        <button type="submit">Yangilikni saqlash</button>
+      </form>
+      <div id="newsItems" class="items"></div>
+    </section>
+
+    <!-- O‘QITUVCHILAR -->
+    <section class="panel tab hidden" id="tab-teachers">
+      <h2>O‘qituvchi qo‘shish</h2>
+      <form id="teacherForm">
+        <label>F.I.Sh.
+          <input name="name" required>
+        </label>
+        <label>Fan / lavozim
+          <input name="subject" required>
+        </label>
+        <label>Qo‘shimcha ma’lumot
+          <input name="info">
+        </label>
+        <label>O‘qituvchi rasmi
+          <input name="imageFile" type="file" accept="image/*">
+        </label>
+        <button type="submit">O‘qituvchini saqlash</button>
+      </form>
+      <div id="teacherItems" class="items"></div>
+    </section>
+
+    <!-- GALEREYA -->
+    <section class="panel tab hidden" id="tab-gallery">
+      <h2>Galereyaga rasm qo‘shish</h2>
+      <form id="galleryForm">
+        <label>Rasm nomi
+          <input name="title" placeholder="Masalan: Maktab tadbiri" required>
+        </label>
+        <label>Rasm tanlang
+          <input name="imageFile" type="file" accept="image/*" required>
+        </label>
+        <button type="submit">Rasmni saqlash</button>
+      </form>
+      <div id="galleryItems" class="items"></div>
+    </section>
+
+    <!-- YANGI DARSLAR JADVALI -->
+    <section class="panel tab hidden" id="tab-timetable">
+      <h2>Dars jadvalini boshqarish</h2>
+      <p>
+        Sinf, guruh va hafta kunini tanlang. Keyin shu kun uchun darslar
+        sonini belgilang va fanlarni kiriting.
+      </p>
+
+      <form id="scheduleForm">
+
+        <div class="schedule-selects">
+
+          <label>Sinf
+            <select name="gradeLevel" id="scheduleGrade" required>
+              <option value="">Sinfni tanlang</option>
+            </select>
+          </label>
+
+          <label>Guruh
+            <select name="group" id="scheduleGroup" required>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="V">V</option>
+              <option value="G">G</option>
+              <option value="D">D</option>
+            </select>
+          </label>
+
+          <label>Hafta kuni
+            <select name="day" id="scheduleDay" required>
+              <option value="Dushanba">Dushanba</option>
+              <option value="Seshanba">Seshanba</option>
+              <option value="Chorshanba">Chorshanba</option>
+              <option value="Payshanba">Payshanba</option>
+              <option value="Juma">Juma</option>
+              <option value="Shanba">Shanba</option>
+            </select>
+          </label>
+
+          <label>Shu kundagi darslar soni
+            <input
+              type="number"
+              id="lessonCount"
+              min="1"
+              max="10"
+              value="5"
+              required
+            >
+          </label>
+
+        </div>
+
+        <div id="lessonsContainer"></div>
+
+        <button type="submit">Jadvalni saqlash</button>
+      </form>
+
+      <hr>
+
+      <h3>Saqlangan dars jadvallari</h3>
+      <div id="timeItems" class="items"></div>
+    </section>
+
+    <!-- O‘QUVCHILAR YUTUQLARI -->
+    <section class="panel tab hidden" id="tab-achievements">
+      <h2>O‘quvchilar yutuqlarini qo‘shish</h2>
+
+      <form id="achievementForm">
+
+        <label>O‘quvchi yoki jamoa nomi
+          <input name="name" placeholder="Masalan: 7-A sinf jamoasi" required>
+        </label>
+
+        <label>Sinf
+          <input name="grade" placeholder="Masalan: 7-A">
+        </label>
+
+        <label>Tanlov yoki olimpiada nomi
+          <input name="competition" placeholder="Masalan: Matematika olimpiadasi" required>
+        </label>
+
+        <label>Erishgan yutug‘i
+          <select name="place" required>
+            <option value="">Yutuqni tanlang</option>
+            <option value="1-o‘rin">1-o‘rin</option>
+            <option value="2-o‘rin">2-o‘rin</option>
+            <option value="3-o‘rin">3-o‘rin</option>
+            <option value="G‘olib">G‘olib</option>
+            <option value="Faol ishtirokchi">Faol ishtirokchi</option>
+            <option value="Sertifikat">Sertifikat</option>
+          </select>
+        </label>
+
+        <label>Qo‘shimcha ma’lumot
+          <textarea name="info" placeholder="Yutuq haqida qisqacha ma’lumot..."></textarea>
+        </label>
+
+        <label>Rasm (ixtiyoriy)
+          <input name="imageFile" type="file" accept="image/*">
+        </label>
+
+        <button type="submit">Yutuqni saqlash</button>
+      </form>
+
+      <div id="achievementItems" class="items"></div>
+    </section>
+
+    <!-- MAKTAB HAQIDA -->
+    <section class="panel tab hidden" id="tab-school">
+      <h2>Maktab haqida ma’lumotlarni boshqarish</h2>
+
+      <form id="schoolForm">
+
+        <h3>1. Maktab tarixi</h3>
+        <label>Tashkil topgan yili
+          <input name="founded" placeholder="Masalan: 1985-yil">
+        </label>
+        <label>Maktab tarixi haqida
+          <textarea name="history" rows="5" placeholder="Maktab tarixi va rivojlanishi haqida yozing..."></textarea>
+        </label>
+
+        <h3>2. Maqsad va vazifalar</h3>
+        <label>Maktabning maqsadi
+          <textarea name="mission" rows="4" placeholder="Maktabning asosiy maqsadini yozing..."></textarea>
+        </label>
+        <label>Maktab vazifalari
+          <textarea name="tasks" rows="4" placeholder="Maktab vazifalarini yozing..."></textarea>
+        </label>
+
+        <h3>3. Maktab qadriyatlari</h3>
+        <label>Qadriyatlarimiz
+          <textarea name="values" rows="4" placeholder="Bilim, tarbiya, hurmat va hamkorlik..."></textarea>
+        </label>
+
+        <h3>4. Maktab imkoniyatlari</h3>
+        <label>Maktab imkoniyatlari
+          <textarea name="facilities" rows="5" placeholder="Kutubxona, sport zali, sinfxonalar va boshqalar..."></textarea>
+        </label>
+        <label>Maktab rasmi (ixtiyoriy)
+          <input name="schoolImage" type="file" accept="image/*">
+        </label>
+
+        <h3>5. Direktor murojaati</h3>
+        <label>Direktor F.I.Sh.
+          <input name="director" placeholder="Direktor ismi">
+        </label>
+        <label>Direktor murojaati
+          <textarea name="message" rows="5" placeholder="Direktor murojaatini yozing..."></textarea>
+        </label>
+        <label>Direktor rasmi (ixtiyoriy)
+          <input name="directorImage" type="file" accept="image/*">
+        </label>
+
+        <button type="submit">Ma’lumotlarni saqlash</button>
+      </form>
+
+      <div id="schoolItems" class="items"></div>
+    </section>
+
+    <!-- TA'LIM YO'NALISHLARI -->
+    <section class="panel tab hidden" id="tab-directions">
+      <h2>Ta’lim yo‘nalishlarini tahrirlash</h2>
+      <p>Har bir yo‘nalish uchun ma’lumotlarni kiriting. Ro‘yxatdagi har bir yangi bandni alohida qatordan yozing.</p>
+
+      <form id="directionsForm">
+
+        <h3>1. Asosiy fanlar</h3>
+
+        <label>Yo‘nalish sarlavhasi
+          <input name="fanlarTitle" placeholder="Asosiy fanlar">
+        </label>
+
+        <label>Qisqa tavsif
+          <textarea name="fanlarDescription" rows="2" placeholder="Yo‘nalish haqida qisqacha ma’lumot..."></textarea>
+        </label>
+
+        <label>Batafsil ma’lumot
+          <textarea name="fanlarText" rows="5" placeholder="Yo‘nalishning maqsadi va mazmuni haqida..."></textarea>
+        </label>
+
+        <label>Fanlar ro‘yxati
+          <textarea name="fanlarItems" rows="5" placeholder="Matematika&#10;Ona tili&#10;Tarix"></textarea>
+        </label>
+
+        <label>Yo‘nalish rasmi (ixtiyoriy)
+          <input name="fanlarImageFile" type="file" accept="image/*">
+        </label>
+
+        <hr>
+
+        <h3>2. Raqamli ko‘nikmalar</h3>
+
+        <label>Yo‘nalish sarlavhasi
+          <input name="raqamliTitle" placeholder="Raqamli ko‘nikmalar">
+        </label>
+
+        <label>Qisqa tavsif
+          <textarea name="raqamliDescription" rows="2" placeholder="Yo‘nalish haqida qisqacha ma’lumot..."></textarea>
+        </label>
+
+        <label>Batafsil ma’lumot
+          <textarea name="raqamliText" rows="5" placeholder="Yo‘nalishning maqsadi va mazmuni haqida..."></textarea>
+        </label>
+
+        <label>Mashg‘ulotlar ro‘yxati
+          <textarea name="raqamliItems" rows="5" placeholder="Kompyuter savodxonligi&#10;Dasturlash asoslari&#10;Raqamli texnologiyalar"></textarea>
+        </label>
+
+        <label>Yo‘nalish rasmi (ixtiyoriy)
+          <input name="raqamliImageFile" type="file" accept="image/*">
+        </label>
+
+        <hr>
+
+        <h3>3. Ijod va sport</h3>
+
+        <label>Yo‘nalish sarlavhasi
+          <input name="ijodTitle" placeholder="Ijod va sport">
+        </label>
+
+        <label>Qisqa tavsif
+          <textarea name="ijodDescription" rows="2" placeholder="Yo‘nalish haqida qisqacha ma’lumot..."></textarea>
+        </label>
+
+        <label>Batafsil ma’lumot
+          <textarea name="ijodText" rows="5" placeholder="Yo‘nalishning maqsadi va mazmuni haqida..."></textarea>
+        </label>
+
+        <label>To‘garaklar va mashg‘ulotlar ro‘yxati
+          <textarea name="ijodItems" rows="5" placeholder="Rasm chizish&#10;Sport mashg‘ulotlari&#10;Musiqa"></textarea>
+        </label>
+
+        <label>Yo‘nalish rasmi (ixtiyoriy)
+          <input name="ijodImageFile" type="file" accept="image/*">
+        </label>
+
+        <button type="submit">Yo‘nalishlarni saqlash</button>
+      </form>
+
+      <div id="directionsItems" class="items"></div>
+    </section>
+
+    <!-- ESLATMA -->
+    <p class="warning">
+      Eslatma: ma’lumotlar shu kompyuterdagi shu brauzer profilida saqlanadi.
+      Brauzer ma’lumotlari tozalansa, ular yo‘qolishi mumkin.
+      Bu demo panel maxfiy yoki shaxsiy ma’lumotlar uchun xavfsiz server tizimi emas.
+      O‘quvchilarning shaxsiy ma’lumotlarini kiritmang.
+      O‘quvchi rasmi yoki ismini ommaga joylashdan oldin tegishli ruxsat oling.
+    </p>
+
+  </div>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
+```

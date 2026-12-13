@@ -1,0 +1,274 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f6fa;
+  color: #172b3a;
+  font: 15px Arial, sans-serif;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 36px auto;
+  padding: 0 18px;
+}
+
+/* HEADER */
+header,
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+header > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.mark {
+  background: #102a43;
+  color: white;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0;
+  color: #102a43;
+}
+
+header p {
+  margin: 5px 0;
+  color: #647789;
+}
+
+a {
+  color: #2463eb;
+  text-decoration: none;
+}
+
+/* PANEL */
+.panel {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e2e9f0;
+  border-radius: 12px;
+  margin: 22px 0;
+  box-shadow: 0 8px 24px #102a4308;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h2 {
+  margin: 0 0 18px;
+  color: #102a43;
+}
+
+h3 {
+  color: #174a7e;
+  margin: 28px 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e2e9f0;
+}
+
+/* FORMA */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d8e1ea;
+  border-radius: 7px;
+  margin-top: 6px;
+  font: inherit;
+  background: #fff;
+  color: #172b3a;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #2463eb;
+  box-shadow: 0 0 0 3px #2463eb18;
+}
+
+input[type="file"] {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* TUGMALAR */
+button {
+  border: 0;
+  border-radius: 7px;
+  background: #2463eb;
+  color: #fff;
+  padding: 12px 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.secondary {
+  background: #e8eef5;
+  color: #102a43;
+}
+
+/* BO‘LIMLAR MENYUSI */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.tabs button {
+  background: #e8eef5;
+  color: #102a43;
+}
+
+.tabs button.active {
+  background: #102a43;
+  color: white;
+}
+
+/* SAQLANGAN MA’LUMOTLAR */
+.items {
+  margin-top: 20px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid #e7edf3;
+}
+
+.item p {
+  margin: 4px 0;
+  color: #647789;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.item img {
+  max-width: 100%;
+}
+
+.delete {
+  background: #fff0f0;
+  color: #a32626;
+  padding: 8px 11px;
+}
+
+/* MAKTAB HAQIDA BO‘LIMI */
+#tab-school {
+  border-top: 4px solid #2463eb;
+}
+
+#tab-school h3 {
+  color: #174a7e;
+  font-size: 17px;
+}
+
+#schoolForm button {
+  margin-top: 15px;
+  width: 100%;
+}
+
+#schoolItems {
+  padding-top: 15px;
+}
+
+#schoolItems h3 {
+  margin-top: 15px;
+}
+
+#schoolItems img {
+  border: 2px solid #e2e9f0;
+}
+
+/* ESLATMA */
+.warning {
+  background: #fff8e8;
+  border: 1px solid #f0dfb5;
+  color: #765b20;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.error {
+  color: #b42318;
+}
+
+.welcome {
+  margin-top: 25px;
+}
+
+/* TELEFON VA PLANSHEET */
+@media (max-width: 600px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .item button {
+    align-self: flex-start;
+  }
+
+  .tabs button {
+    flex: 1 1 auto;
+  }
+
+  .welcome {
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 19px;
+  }
+}

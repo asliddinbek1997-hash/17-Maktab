@@ -1,0 +1,922 @@
+/* 17-maktab — zamonaviy, moslashuvchan dizayn */
+:root{--navy:#102a43;--navy2:#183b56;--blue:#2463eb;--sky:#eaf2ff;--ink:#172b3a;--muted:#647789;--paper:#f7f9fc;--white:#fff;--line:#e6edf4;--gold:#e7b65c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.topbar{background:#0b2033;color:#c8d5e1;font-size:12px;letter-spacing:.02em}
+.topbar-inner{height:36px;display:flex;align-items:center;justify-content:space-between}
+.topbar a{color:#fff}.topbar a span{color:var(--gold);margin-left:5px}
+.site-header{height:84px;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(16,42,67,.06)}
+.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:46px;height:46px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;letter-spacing:-1px}.brand-copy{display:flex;flex-direction:column;line-height:1.25}.brand-copy strong{font-family:Manrope,sans-serif;font-size:14px;letter-spacing:.09em;color:var(--navy)}.brand-copy small{font-size:11px;color:var(--muted);margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:29px;font-size:13px;font-weight:600;color:#526779}.main-nav>a{transition:.2s}.main-nav>a:hover,.main-nav>a.active{color:var(--blue)}.main-nav .nav-contact{background:var(--navy);color:#fff;padding:12px 18px;border-radius:7px}.main-nav .nav-contact:hover{background:var(--blue);color:#fff}.nav-contact span{margin-left:8px}.menu-toggle{display:none;border:0;background:var(--navy);color:white;border-radius:7px;padding:9px 12px;font-size:20px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#102a43 0%,#173e60 62%,#1c4b6d 100%);color:#fff;padding:76px 0 30px;min-height:610px}.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px;position:relative;z-index:2}.hero-content{padding:20px 0 35px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#4670a0;font-size:10px;font-weight:800;letter-spacing:.17em;margin-bottom:19px}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}.eyebrow.light{color:#a9c4dd}.eyebrow.light i{background:var(--gold)}h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.14;letter-spacing:-.045em}h1{font-size:clamp(48px,6vw,76px);font-weight:800;max-width:600px}h1 em,h2 em{font-style:normal;color:#8db8ff}.hero-content>p{color:#c1d0df;font-size:15px;max-width:490px;margin:24px 0 29px;line-height:1.85}.hero-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;border-radius:7px;font-size:12px;font-weight:700;border:0;cursor:pointer;transition:.2s}.btn-primary{background:#fff;color:var(--navy)}.btn-primary:hover{background:#dceaff;transform:translateY(-2px)}.btn span{font-size:18px;line-height:1}.text-link{font-size:12px;font-weight:700;color:#e2edf8}.text-link span{color:var(--gold);margin-left:8px}.hero-note{display:flex;align-items:center;gap:13px;margin-top:57px}.note-icon{width:36px;height:36px;border:1px solid #55718a;border-radius:50%;display:grid;place-items:center;color:var(--gold)}.hero-note span:last-child{display:flex;flex-direction:column}.hero-note strong{font-size:12px}.hero-note small{font-size:10px;color:#a9bdce;margin-top:2px}
+.hero-visual{position:relative;padding:12px 12px 34px 0}.photo-frame{height:420px;position:relative;border-radius:5px 75px 5px 5px;overflow:hidden;box-shadow:0 25px 70px #061a2c66}.photo-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b20335c,transparent 55%)}.photo-frame img{width:100%;height:100%;object-fit:cover}.photo-label{position:absolute;z-index:2;bottom:25px;left:26px;display:flex;align-items:center;gap:12px}.label-icon{width:38px;height:38px;background:var(--gold);color:var(--navy);border-radius:50%;display:grid;place-items:center}.photo-label span:last-child{display:flex;flex-direction:column}.photo-label strong{font-size:13px}.photo-label small{font-size:10px;color:#d4e0ea}.floating-card{position:absolute;right:-22px;bottom:0;background:#fff;color:var(--navy);box-shadow:0 12px 35px #061a2c40;padding:15px 20px;border-radius:8px;display:flex;align-items:center;gap:12px}.floating-icon{width:34px;height:34px;border-radius:7px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center}.floating-card span:last-child{display:flex;flex-direction:column}.floating-card strong{font-size:11px}.floating-card small{font-size:10px;color:var(--muted)}.hero-dot-grid{position:absolute;right:-43px;top:-12px;width:100px;height:100px;opacity:.3;background-image:radial-gradient(#b8d4ef 1.5px,transparent 1.5px);background-size:12px 12px;z-index:-1}.hero-shape{position:absolute;border:1px solid #ffffff12;border-radius:50%}.shape-one{width:500px;height:500px;right:-180px;top:-260px}.shape-two{width:350px;height:350px;left:-260px;bottom:-230px}.hero-bottom{display:flex;align-items:center;gap:13px;color:#8ea8be;font-size:9px;letter-spacing:.15em;margin-top:20px}.hero-line{width:45px;height:1px;background:#718ba2}
+.quick-info{background:#fff;border-bottom:1px solid var(--line)}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:26px 0}.info-item{display:flex;align-items:center;gap:14px;padding:4px 24px;border-right:1px solid var(--line)}.info-item:first-child{padding-left:0}.info-item:last-child{border:0}.info-icon{width:42px;height:42px;border-radius:10px;background:#edf3fb;color:var(--blue);display:grid;place-items:center;font-size:21px}.info-item div{display:flex;flex-direction:column}.info-item strong{font-size:12px}.info-item small{font-size:10px;color:var(--muted);margin-top:3px}
+.section{padding:105px 0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}.about-visual{position:relative;padding:0 32px 28px 0}.about-visual:before{content:"";position:absolute;left:-17px;top:-17px;width:110px;height:110px;border-top:2px solid #c5d8f2;border-left:2px solid #c5d8f2}.about-visual img{width:100%;height:430px;object-fit:cover;border-radius:4px 60px 4px 4px;position:relative;z-index:1}.about-stamp{position:absolute;z-index:2;right:0;bottom:0;width:115px;height:115px;background:var(--blue);color:white;border:7px solid white;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.about-stamp strong{font-family:Manrope;font-size:37px;line-height:1}.about-stamp span{font-size:9px;letter-spacing:.18em}.about-content h2,.section-heading h2{font-size:clamp(34px,4vw,47px);color:var(--navy);font-weight:800}.about-content h2 em,.section-heading h2 em{color:var(--blue)}.about-content p{color:var(--muted);font-size:13px;line-height:1.9;margin-top:16px}.about-content .lead{font-size:15px;color:#425a70;margin-top:24px}.btn-dark{background:var(--navy);color:white;margin-top:27px}.btn-dark:hover{background:var(--blue);transform:translateY(-2px)}
+.programs-section{background:var(--paper)}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:43px}.section-heading>p{max-width:330px;color:var(--muted);font-size:12px;line-height:1.8}.program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.program-card{position:relative;background:#fff;padding:31px 28px 28px;border:1px solid var(--line);border-radius:8px;min-height:245px;transition:.25s}.program-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #173b5b12}.program-card.featured{background:var(--navy);color:#fff;border-color:var(--navy)}.program-number{position:absolute;right:25px;top:25px;color:#a9b8c6;font-size:11px;font-weight:700}.featured .program-number{color:#7993aa}.program-icon{width:48px;height:48px;background:#edf3ff;color:var(--blue);border-radius:10px;display:grid;place-items:center;font-size:22px;margin-bottom:24px}.featured .program-icon{background:#284b68;color:#a8caff}.program-card h3{font-size:18px;letter-spacing:-.03em}.program-card p{font-size:12px;color:var(--muted);margin-top:12px;max-width:270px;line-height:1.8}.featured p{color:#b7c8d8}.program-card>a{position:absolute;right:25px;bottom:24px;color:var(--blue);font-size:19px}.featured>a{color:#a8caff}
+.quote-section{background:#eaf2ff;padding:70px 0;text-align:center}.quote-inner{max-width:780px}.quote-mark{font-family:Georgia,serif;font-size:70px;line-height:.8;color:#8eb4f5}.quote-inner blockquote{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,3.5vw,34px);letter-spacing:-.04em;color:var(--navy);margin:14px 0 20px}.quote-caption{font-size:9px;letter-spacing:.2em;font-weight:800;color:#6684a7}
+.news-section{background:#fff}.dark-link{color:var(--navy)}.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.news-card{border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:.25s}.news-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #173b5b12}.news-card>img{height:205px;width:100%;object-fit:cover}.news-body{padding:23px}.news-tag{font-size:9px;letter-spacing:.14em;color:var(--blue);font-weight:800}.news-body h3{font-size:18px;margin-top:11px;color:var(--navy)}.news-body p{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 20px}.news-date{font-size:9px;color:#94a4b2;letter-spacing:.1em;font-weight:700}.demo-note{margin-top:20px;font-size:11px;color:#8a99a7}
+.gallery-section{background:var(--paper);padding-top:85px;padding-bottom:90px}.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:190px 190px;gap:14px}.gallery-grid img{width:100%;height:100%;object-fit:cover;border-radius:5px}.gallery-grid img:first-child{grid-row:span 2}.gallery-grid img:last-child{grid-column:span 2}
+.contact-section{background:var(--navy);color:white;padding:90px 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}.contact-grid h2{font-size:clamp(38px,4.5vw,53px);margin-bottom:19px}.contact-grid h2 em{color:#8db8ff}.contact-grid>div>p{max-width:400px;color:#b8c9d8;font-size:13px;line-height:1.8;margin-bottom:30px}.contact-detail{display:flex;align-items:center;gap:13px;margin-top:17px}.contact-detail>span{width:37px;height:37px;display:grid;place-items:center;border:1px solid #46627b;border-radius:8px;color:#a9caff}.contact-detail div{display:flex;flex-direction:column}.contact-detail small{font-size:10px;color:#9db1c3}.contact-detail strong{font-size:12px;font-weight:600}.contact-form{background:#fff;color:var(--navy);padding:32px;border-radius:9px;display:flex;flex-direction:column}.contact-form label{font-size:11px;font-weight:700;margin:0 0 7px}.contact-form input,.contact-form textarea{font:inherit;font-size:12px;padding:13px 14px;border:1px solid #e0e7ef;border-radius:5px;margin-bottom:17px;outline:none;resize:vertical}.contact-form input:focus,.contact-form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2463eb16}.form-submit{background:var(--blue);color:white;align-self:flex-start}.form-submit:hover{background:var(--navy)}.form-hint{font-size:10px;color:#8595a4;margin-top:12px}
+.site-footer{background:#0b2033;color:#9db0c1;padding:22px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand .brand-mark{background:#284b68}.footer-brand .brand-copy strong{color:white}.footer-brand .brand-copy small{color:#9db0c1}.footer-inner>p,.back-top{font-size:10px}.back-top{color:#fff}
+@media(max-width:900px){.main-nav{gap:15px;font-size:11px}.hero-grid{gap:35px}.hero-visual .photo-frame{height:370px}.about-grid{gap:45px}.contact-grid{gap:45px}}
+@media(max-width:720px){.container{width:min(100% - 34px,560px)}.topbar-inner{font-size:9px}.site-header{height:72px}.brand-mark{width:41px;height:41px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:18px 24px 24px;box-shadow:0 15px 25px #102a4318;flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav>a{padding:12px 4px;border-bottom:1px solid var(--line)}.main-nav .nav-contact{margin-top:10px;text-align:center;border:0}.hero{padding:54px 0 25px}.hero-grid{grid-template-columns:1fr;gap:22px}.hero-content{padding:0}.hero-content>p{font-size:13px;margin:18px 0 23px}.hero-note{margin-top:30px}.hero-visual{padding:5px 8px 24px 0}.photo-frame{height:300px!important;border-top-right-radius:50px}.floating-card{right:-3px}.hero-dot-grid{right:-10px}.hero-bottom{margin-top:12px}.info-grid{grid-template-columns:1fr;padding:10px 0}.info-item{border-right:0;border-bottom:1px solid var(--line);padding:14px 0}.info-item:last-child{border-bottom:0}.section{padding:70px 0}.about-grid,.contact-grid{grid-template-columns:1fr;gap:42px}.about-visual img{height:330px}.about-content h2,.section-heading h2{font-size:36px}.section-heading{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:28px}.program-grid,.news-grid{grid-template-columns:1fr}.program-card{min-height:220px}.quote-section{padding:55px 0}.news-card>img{height:220px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px}.gallery-grid img:first-child{grid-row:span 2}.gallery-grid img:last-child{grid-column:span 1}.contact-section{padding:70px 0}.contact-form{padding:23px}.footer-inner{flex-wrap:wrap}.footer-inner>p{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.dynamic-section{background:#f7f9fc}.dynamic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.teacher-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}.teacher-card h3{font-size:18px;color:var(--navy)}.teacher-card p{font-size:12px;color:var(--muted);margin-top:8px}.empty-state{grid-column:1/-1;padding:24px;background:#fff;border:1px dashed #cbd6e2;border-radius:8px;color:var(--muted);font-size:13px}.table-wrap{overflow-x:auto}.public-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13px}.public-table th,.public-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}.public-table th{background:#edf3fb;color:var(--navy)}.timetable-section{background:#fff}
+@media(max-width:720px){.dynamic-grid{grid-template-columns:1fr}.public-table{min-width:620px}}
+
+/* ===== O'QITUVCHILAR BO'LIMI ===== */
+
+#teachersList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.teacher-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e8edf5;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.teacher-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.teacher-card img,
+.teacher-placeholder {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.teacher-placeholder {
+  background: #eaf1ff;
+  color: #2456a6;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.teacher-card h3 {
+  color: #18345f;
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.teacher-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0;
+}
+
+@media (max-width: 600px) {
+  #teachersList {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-card {
+    max-width: 350px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* ===== PROFESSIONAL GALEREYA ===== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.gallery-item {
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.gallery-item figcaption {
+  padding: 15px 8px 8px;
+  text-align: center;
+  color: #18345f;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item img {
+    height: 230px;
+  }
+}
+
+/* ===== GALEREYA KO'K RAMKALAR ===== */
+
+.gallery-item {
+  background: #ffffff;
+  border: 3px solid #1456b8;
+  border-radius: 18px;
+  padding: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(20, 86, 184, 0.15);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  border-color: #063b8c;
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(20, 86, 184, 0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.gallery-item figcaption {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  color: #073b83;
+  background: #eaf2ff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  padding: 15px 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  line-height: 1.5;
+  min-height: 25px;
+}
+
+.gallery-caption {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  background: #eaf2ff;
+  border: 2px solid #1456b8;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.gallery-caption h3 {
+  display: block !important;
+  color: #073b83 !important;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* GALEREYA YOZUVINI KO‘RSATISH */
+#galleryList .gallery-item {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#galleryList .gallery-item img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#galleryList .gallery-caption {
+  display: block !important;
+  width: 100% !important;
+  min-height: 45px !important;
+  padding: 12px !important;
+  margin-top: 10px !important;
+  background: #eaf2ff !important;
+  border: 2px solid #1456b8 !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+#galleryList .gallery-caption h3 {
+  display: block !important;
+  color: #073b83 !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* GALEREYA KATTA RASM OYNASI */
+
+#galleryList .gallery-item img {
+  cursor: pointer;
+}
+
+.gallery-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.gallery-modal.show {
+  display: flex;
+}
+
+.gallery-modal-image {
+  max-width: 90%;
+  max-height: 75vh;
+  object-fit: contain;
+  border: 3px solid white;
+  border-radius: 12px;
+}
+
+.gallery-modal-title {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 45px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .gallery-modal-image {
+    max-width: 100%;
+    max-height: 65vh;
+  }
+
+  .gallery-modal-title {
+    font-size: 17px;
+  }
+}
+
+/* ===== 17-MAKTAB ZAMONAVIY ANIMATSIYALARI ===== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kartochkalar ustiga sichqoncha olib borilganda */
+.news-card,
+.teacher-card,
+.gallery-item {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.news-card:hover,
+.teacher-card:hover,
+.gallery-item:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(20, 86, 184, 0.18);
+}
+
+/* Rasmlarning yengil kattalashishi */
+.gallery-item img {
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+/* Tugmalar */
+button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Animatsiyani kamaytirishni xohlagan foydalanuvchilar uchun */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* MAKTAB MANZILI */
+.location-card {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 25px;
+  padding: 20px;
+  background: white;
+  border: 2px solid #1456b8;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(20, 86, 184, 0.12);
+}
+
+.location-info {
+  padding: 20px;
+}
+
+.location-info h3 {
+  color: #073b83;
+  font-size: 25px;
+}
+
+.location-info p {
+  line-height: 1.7;
+  color: #444;
+}
+
+.location-card iframe {
+  border-radius: 12px;
+}
+
+.location-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 22px;
+  background: #1456b8;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.location-button:hover {
+  background: #073b83;
+}
+
+@media (max-width: 700px) {
+  .location-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.achievement-card {
+  background: #fff;
+  border: 2px solid #1456b8;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 14px;
+  box-shadow: 0 5px 18px rgba(20, 86, 184, 0.15);
+}
+
+.achievement-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.achievement-body h3 {
+  color: #073b83;
+  margin: 12px 0 8px;
+}
+
+.achievement-body p {
+  color: #444;
+  line-height: 1.6;
+  margin: 7px 0;
+}
+
+.achievement-place {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #073b83;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* O‘QUVCHILAR YUTUQLARI — YANGI DIZAYN */
+
+.achievement-card {
+  position: relative;
+  background: linear-gradient(145deg, #ffffff, #f4f7ff);
+  border: 2px solid #e4bd55;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(20, 45, 90, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 30px rgba(20, 45, 90, 0.2);
+}
+
+.achievement-card::before {
+  content: "🏅";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 32px;
+  z-index: 2;
+}
+
+.achievement-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 2px solid #f0d58a;
+}
+
+.achievement-body h3 {
+  color: #073b83;
+  font-size: 21px;
+  margin: 16px 0 10px;
+}
+
+.achievement-place {
+  display: inline-block;
+  background: linear-gradient(135deg, #f9df8a, #e5b83e);
+  color: #593d00;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(180, 130, 20, 0.2);
+}
+
+.achievement-body p {
+  color: #475569;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+
+@media (max-width: 600px) {
+  .achievement-card {
+    padding: 13px;
+  }
+
+  .achievement-card img {
+    height: 180px;
+  }
+}
+
+/* ==================================
+   MAKTAB HAQIDA — YANGI DIZAYN
+================================== */
+
+.school-info-block {
+  margin-top: 22px;
+  padding: 22px 25px;
+  background: #ffffff;
+  border-left: 4px solid #2463eb;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(16, 42, 67, 0.07);
+}
+
+.school-info-block h3 {
+  color: #102a43;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.school-info-block p {
+  color: #647789;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.school-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.school-info-grid .school-info-block {
+  margin-top: 0;
+  height: 100%;
+}
+
+#schoolImage {
+  transition: transform 0.35s ease;
+}
+
+#schoolImage:hover {
+  transform: scale(1.02);
+}
+
+/* ==================================
+   DIREKTOR MUROJAATI
+================================== */
+
+#directorMessageBlock {
+  margin-top: 35px;
+  padding: 30px;
+  background: linear-gradient(135deg, #102a43, #1c4b6d);
+  border-radius: 18px;
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(16, 42, 67, 0.15);
+}
+
+#directorMessageBlock h3 {
+  color: #ffffff;
+  font-size: 23px;
+  margin-top: 12px;
+}
+
+#directorMessageBlock p {
+  color: #d6e4f0;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 14px;
+  white-space: pre-line;
+}
+
+#schoolDirectorImage {
+  width: 125px;
+  height: 125px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #e7b65c;
+  margin-bottom: 15px;
+}
+
+#directorMessageBlock::before {
+  content: "DIREKTOR MUROJAATI";
+  display: block;
+  color: #e7b65c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+/* Yashirilgan bo‘limlar ko‘rinmasin */
+[hidden] {
+  display: none !important;
+}
+
+/* ==================================
+   TELEFON VA PLANSHEET UCHUN
+================================== */
+
+@media (max-width: 720px) {
+  .school-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .school-info-block {
+    padding: 19px;
+  }
+
+  .school-info-block h3 {
+    font-size: 17px;
+  }
+
+  .school-info-block p {
+    font-size: 13px;
+  }
+
+  #directorMessageBlock {
+    padding: 22px;
+  }
+
+  #directorMessageBlock h3 {
+    font-size: 20px;
+  }
+
+  #directorMessageBlock p {
+    font-size: 13px;
+  }
+
+  #schoolDirectorImage {
+    width: 105px;
+    height: 105px;
+  }
+}
+
+/* =================================
+   TA'LIM YO'NALISHLARI
+================================= */
+
+.program-open {
+  position: absolute;
+  left: 28px;
+  right: auto !important;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.program-card.featured .program-open {
+  color: #a8caff;
+}
+
+.program-open span {
+  font-size: 18px;
+}
+
+.program-card {
+  padding-bottom: 65px;
+}
+
+/* YO'NALISH ALOHIDA SAHIFASI */
+
+.direction-hero {
+  background: linear-gradient(112deg, #102a43, #1c4b6d);
+  color: white;
+  padding: 90px 0 85px;
+}
+
+.direction-hero .eyebrow {
+  color: #a9c4dd;
+}
+
+.direction-hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  margin: 20px 0;
+}
+
+.direction-hero h1 em {
+  color: #8db8ff;
+}
+
+.direction-hero p {
+  color: #c1d0df;
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.direction-section {
+  background: #f7f9fc;
+}
+
+.direction-content {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  align-items: center;
+  gap: 35px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 35px;
+  margin-bottom: 50px;
+}
+
+.direction-content h2 {
+  color: var(--navy);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.direction-content p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.direction-icon {
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  border-radius: 25px;
+  font-size: 75px;
+  margin: auto;
+}
+
+.direction-subtitle {
+  color: var(--navy);
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.direction-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.direction-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.direction-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px #102a4312;
+  border-color: #b9d0f3;
+}
+
+.direction-number {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  background: #eaf2ff;
+  padding: 9px 11px;
+  border-radius: 8px;
+}
+
+.direction-item h3 {
+  color: var(--navy);
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.direction-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.direction-note {
+  margin: 40px 0 25px;
+  padding: 25px;
+  background: #eaf2ff;
+  border-left: 4px solid var(--blue);
+  border-radius: 10px;
+}
+
+.direction-note h3 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.direction-note p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media(max-width:720px) {
+  .direction-hero {
+    padding: 65px 0;
+  }
+
+  .direction-content {
+    grid-template-columns: 1fr;
+    padding: 23px;
+  }
+
+  .direction-icon {
+    width: 110px;
+    height: 110px;
+    font-size: 55px;
+  }
+
+  .direction-list {
+    grid-template-columns: 1fr;
+  }
+
+  .direction-subtitle {
+    font-size: 25px;
+  }
+}
+/* DARS JADVALI DIZAYNI */
+.schedule-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 25px;
+}
+
+.schedule-selects label,
+.lesson-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lesson-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  background: #f8fafc;
+}
+
+.lesson-editor h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #1e40af;
+}
+
+.timetable-group {
+  margin-top: 16px;
+}
+
+.timetable-group h3 {
+  color: #1e40af;
+  margin-bottom: 12px;
+}
+
+.timetable-admin-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.timetable-admin-line p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .schedule-selects,
+  .lesson-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .timetable-admin-line {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
