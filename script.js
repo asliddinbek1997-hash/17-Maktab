@@ -205,8 +205,31 @@ function renderData() {
   }
 }
 
-// SAHIFA YUKLANGANDA MA'LUMOTLARNI CHIQARISH
-renderData();
+// SUPABASE'DAN MA'LUMOTLARNI YUKLASH
+async function loadSchoolData() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("school_data")
+      .select("data")
+      .limit(1)
+      .single();
+
+    if (error) throw error;
+
+    if (data && data.data) {
+      localStorage.setItem(STORE_KEY, JSON.stringify(data.data));
+    }
+
+    renderData();
+    setupAnimations();
+
+  } catch (error) {
+    console.error("Supabase ma'lumotlarini yuklashda xatolik:", error.message);
+    renderData();
+  }
+}
+
+loadSchoolData();
 
 // ADMIN PANELDA MA'LUMOT O‘ZGARSA YANGILASH
 window.addEventListener('storage', event => {
