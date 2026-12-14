@@ -38,21 +38,33 @@
     </form>
   </section>
 
-  <!-- ADMIN KIRISH -->
-  <section id="login" class="panel hidden">
-    <h2>Admin kirishi</h2>
-    <form id="loginForm">
-      <label>Login
-        <input id="user" required>
-      </label>
-      <label>Parol
-        <input id="pass" type="password" required>
-      </label>
-      <button>Kirish</button>
-      <p id="loginError" class="error"></p>
-    </form>
-  </section>
+ <!-- ADMIN KIRISH -->
+<section id="login" class="panel hidden">
+  <h2>Admin kirishi</h2>
 
+  <form id="loginForm">
+    <label>Email manzili
+      <input
+        id="user"
+        type="email"
+        autocomplete="username"
+        required
+      >
+    </label>
+
+    <label>Parol
+      <input
+        id="pass"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+    </label>
+
+    <button type="submit">Kirish</button>
+    <p id="loginError" class="error"></p>
+  </form>
+</section>
   <!-- BOSHQARUV PANELI -->
   <div id="dashboard" class="hidden">
 
@@ -386,6 +398,8 @@
   </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
